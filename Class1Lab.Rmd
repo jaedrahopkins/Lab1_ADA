@@ -1,0 +1,70 @@
+---
+title: "Class1Lab"
+author: "Jaedra Hopkins"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Task 1
+
+ Import class one survey data from our Github site (https:\\github.com\kijohnson\Advanced-Data-Analysis) (The dataset is called ‘Class 1 Survey Fall 2025 2.csv’), calling the R dataframe that you create C1survey.
+
+```{r}
+#load readr library to use read_csv function
+library(readr)
+#create data frame and load data from github using raw link
+C1survey <-
+  read_csv("https://github.com/kijohnson/Advanced-Data-Analysis/raw/refs/heads/main/Class%201%20Survey%20Fall%202025%202.csv")
+```
+
+## Task 2
+
+Determine: a. the number of observations (i.e. the number of people who filled out the survey) and b. the number of variables in the dataframe.
+
+``` {r}
+#open view of data
+View(C1survey)
+#view the number of observations and number of variables in the dataframe
+dim(C1survey)
+```
+## Task 3
+
+a. Rename the column variables to something shorter and that is descriptive of what the variable is about (for example like_dogs for the ‘Do you like dogs?’ question variable) and b. Display that they are renamed. Hints: You can use either the rename_with function or the names function. The list of names for time is:
+“id”, “like_cats”, “like_dogs”, “have_desert”, “slogan”, “fav_day”, “larkORowl”, “fav_food”, “fav_drink”, “fav_season”, “fav_month”, “hobby”, “program”, “specialization”, “stat_software”, “R_exp”, “coding_comfort”, “coding_length”, “top_three”, “public_health_interest”, “fav_num”, “bday”, “bmonth”, “country”, “state”, “city”, “highest_educ_level”
+
+```{r}
+#view column variables
+colnames(C1survey)
+#load necessary packages
+library(dplyr)
+#rename column variables to something shorter
+names(C1survey)[1:27] <- c("id", "like_cats", "like_dogs", "have_desert", "slogan", "fav_day", "larkORowl", "fav_food", "fav_drink", "fav_season", "fav_month", "hobby", "program", "specialization", "stat_software", "R_exp", "coding_comfort", "coding_length", "top_three", "public_health_interest", "fav_num", "bday", "bmonth", "country", "state", "city", "highest_educ_level")
+```
+## Task 4
+
+Write code to determine and display the number of factor, integer, numerical, and character variables there are in the C1survey dataset. Suggestion: Try to ask ChatGPT for a solution if you are unsure. There is a really short answer to this but we want to see what students come up with!
+
+```{r}
+#basic summary of variable types as a table
+table(sapply(C1survey, class))
+```
+
+## Task 5
+
+a. Using code, check the bday and bmonth variables for any unusual or missing values (hint: use table function). If you find any, b. describe what you will do with the unusual values in a comment before or immediately following the code that does it, and c. after you have cleaned up any unusual values, find the median bday and month. *Note: please make sure that your bday and month variables are numeric before doing statistics
+
+```{r}
+#checking bday and bmonth variables for any unusual or missing values
+table(C1survey$bday, useNA = "always")
+table(C1survey$bmonth, useNA = "always")
+#with unusual variables we will correct them to the day only and month as a number; missing values will be left for now, but excluded for future statistic calculations
+#load tidyverse
+library(tidyverse)
+#cleaning unusual variables in bday
+C1survey <- C1survey %>%
+  mutate(bday = as.numeric(str_extract(bday, "\\d+")))
+```
