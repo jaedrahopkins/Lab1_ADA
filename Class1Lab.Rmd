@@ -67,4 +67,53 @@ library(tidyverse)
 #cleaning unusual variables in bday
 C1survey <- C1survey %>%
   mutate(bday = as.numeric(str_extract(bday, "\\d+")))
+table(C1survey$bday, useNA = "always")
+#cleaning unusual variables in bmonth, by recoding spelled out months and misspellings into integers
+C1survey <- C1survey %>%
+  mutate(bmonth = case_when(bmonth == "August" ~ 8,
+                            bmonth == "December" ~ 12,
+                            bmonth == "January" ~ 1,
+                            bmonth == "june" ~ 6,
+                            bmonth == "June" ~ 6,
+                            bmonth == "May" ~ 5,
+                            bmonth == "November" ~ 11,
+                            bmonth == "October" ~ 10,
+                            bmonth == "Septemeber" ~ 9,
+                            TRUE ~ as.numeric(bmonth))
+  )
+table(C1survey$bmonth, useNA = "always")
+#check that bday and bmonth are numeric
+table(sapply(C1survey, class))
+table(C1survey$bmonth, useNA = "always")
+table(C1survey$bday, useNA = "always")
+#Finding the median bday and month
+median(C1survey$bday, na.rm = TRUE)
+median(C1survey$bmonth, na.rm = TRUE)
+```
+
+## Task 6
+
+a. Create a new variable called bseason that gives the season according to Northern Meteorological season in which respondents were born (winter = 12/1 to 2/29, spring = 3/1 to 5/31, summer = 6/1 to 8/31, fall = 9/1 to 11/30). b. Using the table function, print a table of Seasons in the columns and bmonths in the rows that allows you to check that the coding is correct c. Sum the columns using the addmargins function to answer the question of how many classmates were born in each season? Include your answer in the code.
+
+```{r}
+#Creating a new variable called bseason based on Nothern Meterological Season of birthday
+bseason <- ifelse(C1survey$bmonth %in% c(12, 1, 2), "Winter",
+                  ifelse(C1survey$bmonth %in% c(3, 4, 5), "Spring",
+                         ifelse(C1survey$bmonth %in% c(6, 7, 8), "Summer",
+                                "Fall")))
+#Creating a table of seasons (columns) and bmonths(rows) to check coding
+season_table <- table(C1survey$bmonth, bseason)
+print(season_table)
+#Sum columns using addmargins function to answer how many classmates were born in each season
+season_totals <- addmargins(season_table, margin = 1)
+print(season_totals)
+# 15 were born in the Fall, 16 in the spring, 16 in the summer, and 10 in the winter
+```
+
+## Task 7
+
+Pick your favorite variable or variables to analyze, come up with a question you want to answer with that variable or variables, generate the code, and provide an answer to your question. Describe what you did using comments (i.e. #’s).
+
+```{r}
+
 ```
