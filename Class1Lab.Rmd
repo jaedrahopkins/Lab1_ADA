@@ -101,6 +101,9 @@ bseason <- ifelse(C1survey$bmonth %in% c(12, 1, 2), "Winter",
                   ifelse(C1survey$bmonth %in% c(3, 4, 5), "Spring",
                          ifelse(C1survey$bmonth %in% c(6, 7, 8), "Summer",
                                 "Fall")))
+#adding bseason to the survey data
+C1survey <- cbind(C1survey, bseason)
+view(C1survey) #check if bseason has been added properly, there should now be 28 variables
 #Creating a table of seasons (columns) and bmonths(rows) to check coding
 season_table <- table(C1survey$bmonth, bseason)
 print(season_table)
@@ -115,5 +118,19 @@ print(season_totals)
 Pick your favorite variable or variables to analyze, come up with a question you want to answer with that variable or variables, generate the code, and provide an answer to your question. Describe what you did using comments (i.e. #’s).
 
 ```{r}
+#Question: Is favorite season associated with birth season?
+#First, create a contingency table to see frequencies
+contingency_table <- table(C1survey$fav_season, C1survey$bseason)
+print(contingency_table)
+#perform a chi-squared test of independene
+chi_square_test <- chisq.test(contingency_table)
+print(chi_square_test)
+#analyze output, if p-value is <0.05, reject the null hypothese, if >0.05, fail to reject the null hypothesis
+#There is not a statistically significant association between favorite season and birth season among participants in the Class 1 Survey.
+```
 
+## Creating a CSV file with cleaned data
+
+```{r}
+write.csv(C1survey, "Class1_survey.csv", row.names = FALSE)
 ```
